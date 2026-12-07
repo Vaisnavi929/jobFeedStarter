@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/jobs", "destination": "/app.py" },
+    { "source": "/data/jobs.json", "destination": "/app.py" },
+    { "source": "/", "destination": "/app.py" }
+  ]
+}

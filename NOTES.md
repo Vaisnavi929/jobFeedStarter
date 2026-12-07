@@ -1,0 +1,4 @@
+- **What broke:** `min_years()` read `nums[-1]` (maximum years instead of minimum), dropping `"0-2 yrs"` and `"1-3 years"` posts; `normalize_city()` checked raw case against lowercase `CITY_ALIASES`; `dedupe()` compared raw strings, missing uppercase titles, city aliases, and `?utm_source=feed` duplicates.
+- **What changed:** Updated `min_years()` to return `nums[0]`, made `normalize_city()` lookup case-insensitive via `.lower()`, normalized `(company, title, city)` keys in `dedupe()`, and added `search()` sorted newest first.
+- **Backend & Frontend:** Added FastAPI endpoint `GET /jobs` in `app.py` and a mobile-first `index.html` with city filter and role search box.
+- **What was thrown away:** Discarded URL tracking parameters and duplicate cross-posted listings (`J301`–`J325`), plus experienced roles (`2+`, `3-5`, `5+ years`) from the default feed.
